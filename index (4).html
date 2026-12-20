@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse – Live Trending Tech, Space, Dev & Crypto News</title>
+<meta name="description" content="Live trending stories in tech, space, developer tools, GitHub and crypto. Updated automatically every few minutes.">
+<!-- ===== MONETAG: apne dashboard ka code yahan paste karo ===== -->
+<!-- PASTE_MONETAG_ONCLICK_SCRIPT_HERE -->
+<!-- PASTE_MONETAG_INTERSTITIAL_SCRIPT_HERE -->
+<!-- PASTE_MONETAG_INPAGE_PUSH_SCRIPT_HERE -->
+<!-- PASTE_MONETAG_PUSH_SCRIPT_HERE (sw.js root mein upload karna) -->
+<!-- ===== END MONETAG ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f0;--ink:#101a33;--mut:#5a6479;--line:#d8dccf;--acc:#0a7d5a;--hot:#e4572e;--card:#fff;--nav:#101a33;--navt:#eef1f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0b111d;--ink:#edf0f7;--mut:#97a1b6;--line:#232e47;--acc:#3ddc97;--hot:#ff8a5c;--card:#131c2e;--nav:#070b14}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,h4,.sans{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:var(--nav);color:var(--navt)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font:800 24px "Bricolage Grotesque",sans-serif;color:var(--navt)!important}.brand i{color:var(--hot);font-style:normal}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{font:600 14.5px "Bricolage Grotesque",sans-serif;padding:8px 12px;border-radius:6px;color:#b9c2d6;white-space:nowrap}
+nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.live{font:600 12px "Bricolage Grotesque",sans-serif;color:#3ddc97;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ddc97;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(max-width:700px){.live{display:none}}
+.ticker{background:var(--card);border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:10px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.chip{white-space:nowrap;font:600 13.5px "Bricolage Grotesque",sans-serif;padding:5px 12px;border:1px solid var(--line);border-radius:99px}
+.up{color:var(--acc)}.dn{color:var(--hot)}
+.ad{margin:24px auto;min-height:90px;max-width:100%;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font:13px "Bricolage Grotesque",sans-serif;text-align:center;border-radius:6px}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:28px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.feat{position:relative;display:block;border-radius:12px;overflow:hidden;min-height:420px;background:#223 center/cover}
+.feat:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(5,8,18,.92))}
+.feat div{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:26px;color:#fff}
+.feat h1{font-size:clamp(26px,3.6vw,42px);line-height:1.1;margin:8px 0;font-weight:800;letter-spacing:-.02em}
+.feat p{margin:0;color:#d4dbea;font-size:16px;max-width:60ch}
+.kick{font:700 12.5px "Bricolage Grotesque",sans-serif;color:var(--hot);background:#fff;padding:3px 9px;border-radius:4px;display:inline-block}
+.side-h a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+.side-h a:first-child{padding-top:0}
+.side-h h3{margin:4px 0;font-size:19px;line-height:1.25}
+.meta{font:500 13px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:40px;margin-top:20px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);margin:34px 0 18px;padding-bottom:6px}
+.sec-h h2{margin:0;font-size:25px}.sec-h span{font:500 13px "Bricolage Grotesque",sans-serif;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card:hover{border-color:var(--acc)}
+.card img,.card .ph{width:100%;aspect-ratio:16/9;object-fit:cover;background:linear-gradient(135deg,var(--line),var(--card))}
+.card div{padding:14px 16px 16px}
+.card h3{margin:0 0 6px;font-size:18px;line-height:1.28}
+.card p{margin:8px 0 0;font-size:15px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag{color:var(--acc);font:700 12.5px "Bricolage Grotesque",sans-serif;margin-right:6px}
+aside section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:22px}
+aside h2{font-size:19px;margin:0 0 8px}
+.row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row b{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--hot);min-width:20px}
+.row h4{margin:0;font-size:15.5px;line-height:1.3;font-family:"Source Serif 4",serif;font-weight:600}
+.skel{color:var(--mut);padding:14px 0;font:14px "Bricolage Grotesque",sans-serif}
+/* reader */
+#reader{display:none;max-width:780px;margin:30px auto 0}
+body.reading #reader{display:block}body.reading #home{display:none}
+#reader .back{font:700 15px "Bricolage Grotesque",sans-serif;color:var(--acc);cursor:pointer;background:none;border:0;padding:0}
+#reader h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:14px 0;letter-spacing:-.02em}
+#reader img.cv{width:100%;border-radius:10px;margin:16px 0}
+.body{font-size:18.5px;line-height:1.75}
+.body img{max-width:100%;height:auto;border-radius:6px}
+.body pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);padding:14px;border-radius:8px;font-size:14px}
+.body a{color:var(--acc);text-decoration:underline}
+.body h2,.body h3{margin-top:1.6em}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:8px;font:700 15px "Bricolage Grotesque",sans-serif;margin-top:10px}
+.cta:hover{background:var(--acc);color:#fff}
+footer{margin-top:50px;background:var(--nav);color:#aeb8cf;font:14px/1.7 "Bricolage Grotesque",sans-serif;padding:34px 0}
+footer a{text-decoration:underline;margin-right:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#">Pulse<i>.</i></a>
+<nav><a href="#top">Top</a><a href="#space">Space</a><a href="#dev">Developer</a><a href="#github">GitHub</a><a href="#world">World</a></nav>
+<span class="live" id="upd">Live</span>
+</div></header>
+<div class="ticker"><div class="wrap" id="ticker"><span class="chip">Loading trending coins…</span></div></div>
+
+<div class="wrap">
+<div id="home">
+<div class="ad" id="ad-top" style="width:728px"><!-- Monetag banner --> Ad space 728×90</div>
+<section class="hero" id="top">
+<a class="feat" id="feat" href="#"><div><span class="kick">Loading</span><h1>Loading top story…</h1></div></a>
+<div class="side-h" id="heroside"></div>
+</section>
+
+<div class="layout">
+<main>
+<div class="sec-h" id="space"><h2>Space & science</h2><span>Spaceflight News API</span></div>
+<div class="cards" id="space-cards"><div class="skel">Loading…</div></div>
+
+<div class="ad" id="ad-mid"><!-- Monetag native/banner --> Ad space responsive</div>
+
+<div class="sec-h" id="dev"><h2>Developer articles</h2><span>Top this week on DEV · read here</span></div>
+<div class="cards" id="dev-cards"><div class="skel">Loading…</div></div>
+</main>
+
+<aside>
+<section id="hn-box"><h2>Hacker News top 10</h2><div id="hn"><div class="skel">Loading…</div></div></section>
+<section id="github"><h2>New repos blowing up on GitHub</h2><div id="gh"><div class="skel">Loading…</div></div></section>
+<div class="ad" id="ad-side" style="min-height:250px"><!-- Monetag sidebar --> Ad space 300×250</div>
+<section id="world"><h2>Most read on Wikipedia</h2><div id="wiki"><div class="skel">Loading…</div></div></section>
+</aside>
+</div>
+</div>
+
+<article id="reader"></article>
+</div>
+
+<footer><div class="wrap">
+<p><a href="#">Privacy</a><a href="#">Contact</a><a href="#">About</a></p>
+<p>Pulse collects publicly trending stories from Hacker News, Spaceflight News, DEV, GitHub, Wikipedia and CoinGecko, and refreshes them automatically. Article rights remain with their authors. © <span id="yr"></span> Pulse</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+const ago=t=>{const m=Math.max(1,Math.floor((Date.now()-t)/6e4));return m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
+const bad=(id,m)=>{$(id).innerHTML='<div class="skel">'+m+'</div>'};
+const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':n;
+$('yr').textContent=new Date().getFullYear();
+const iso=d=>d.toISOString().slice(0,10);
+const days=n=>new Date(Date.now()-n*864e5);
+let spaceData=[],devData=[];
+
+async function space(){
+ try{
+  const d=(await J('https://api.spaceflightnewsapi.net/v4/articles/?limit=14')).results;spaceData=d;
+  const f=d[0];
+  $('feat').href=f.url;$('feat').target='_blank';$('feat').rel='noopener';
+  $('feat').style.backgroundImage=`url("${f.image_url}")`;
+  $('feat').innerHTML=`<div><span class="kick">${esc(f.news_site)}</span><h1>${esc(f.title)}</h1><p>${esc(f.summary.slice(0,170))}…</p></div>`;
+  $('heroside').innerHTML=d.slice(1,5).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="tag">${esc(x.news_site)}</span><h3>${esc(x.title)}</h3><div class="meta">${ago(new Date(x.published_at))}</div></a>`).join('');
+  $('space-cards').innerHTML=d.slice(5,14).map(x=>`<a class="card" href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="${esc(x.image_url)}"><div><span class="tag">${esc(x.news_site)}</span><span class="meta">${ago(new Date(x.published_at))}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></div></a>`).join('');
+ }catch(e){bad('space-cards','Space news abhi load nahi hui.')}
+}
+async function dev(){
+ try{
+  const a=await J('https://dev.to/api/articles?top=7&per_page=9');devData=a;
+  $('dev-cards').innerHTML=a.map(x=>`<a class="card" href="#read-${x.id}"><img loading="lazy" alt="" src="${esc(x.cover_image||x.social_image)}" onerror="this.className='ph';this.removeAttribute('src')"><div><span class="tag">#${esc((x.tag_list||[])[0]||'dev')}</span><span class="meta">${x.reading_time_minutes} min read · ${x.public_reactions_count} reactions</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></div></a>`).join('');
+ }catch(e){bad('dev-cards','Developer articles abhi load nahi hue.')}
+}
+async function hn(){
+ try{
+  const ids=(await J('https://hacker-news.firebaseio.com/v0/topstories.json')).slice(0,10);
+  const it=await Promise.all(ids.map(i=>J('https://hacker-news.firebaseio.com/v0/item/'+i+'.json')));
+  $('hn').innerHTML=it.map((s,i)=>`<a class="row" href="${esc(s.url||'https://news.ycombinator.com/item?id='+s.id)}" target="_blank" rel="noopener"><b>${i+1}</b><div><h4>${esc(s.title)}</h4><div class="meta">${s.score} pts · ${s.descendants||0} comments</div></div></a>`).join('');
+ }catch(e){bad('hn','Load nahi hua.')}
+}
+async function gh(){
+ try{
+  const d=await J('https://api.github.com/search/repositories?q=created:>'+iso(days(7))+'&sort=stars&order=desc&per_page=6');
+  $('gh').innerHTML=d.items.map(r=>`<a class="row" href="${esc(r.html_url)}" target="_blank" rel="noopener"><b>★</b><div><h4>${esc(r.full_name)}</h4><div class="meta">${fmt(r.stargazers_count)} stars · ${esc(r.language||'Mixed')}</div><div class="meta">${esc((r.description||'').slice(0,80))}</div></div></a>`).join('');
+ }catch(e){bad('gh','GitHub limit lag gayi, thodi der baad try karo.')}
+}
+async function wiki(){
+ try{
+  const d=days(2),u=`https://en.wikipedia.org/api/rest_v1/feed/featured/${d.getUTCFullYear()}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${String(d.getUTCDate()).padStart(2,'0')}`;
+  const m=(await J(u)).mostread.articles.filter(x=>!/^(Main_Page|Special:|Wikipedia:)/.test(x.article)).slice(0,7);
+  $('wiki').innerHTML=m.map((x,i)=>`<a class="row" href="${esc(x.content_urls.desktop.page)}" target="_blank" rel="noopener"><b>${i+1}</b><div><h4>${esc(x.normalizedtitle||x.title)}</h4><div class="meta">${fmt(x.views)} views · ${esc(x.description||'')}</div></div></a>`).join('');
+ }catch(e){bad('wiki','Load nahi hua.')}
+}
+async function coins(){
+ try{
+  const d=await J('https://api.coingecko.com/api/v3/search/trending');
+  $('ticker').innerHTML=d.coins.slice(0,12).map(c=>{const ch=c.item.data&&c.item.data.price_change_percentage_24h&&c.item.data.price_change_percentage_24h.usd;
+   return `<span class="chip">${esc(c.item.symbol)} <b class="${ch>=0?'up':'dn'}">${ch!=null?(ch>=0?'+':'')+ch.toFixed(1)+'%':''}</b></span>`}).join('');
+ }catch(e){$('ticker').innerHTML='<span class="chip">Crypto data unavailable</span>'}
+}
+/* in-site reader (DEV articles) */
+function clean(h){const d=new DOMParser().parseFromString(h,'text/html');
+ d.querySelectorAll('script,iframe,style,object,embed,form,link').forEach(n=>n.remove());
+ d.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))n.removeAttribute(a.name)});if(n.tagName==='A'){n.target='_blank';n.rel='noopener nofollow'}});
+ return d.body.innerHTML}
+async function route(){
+ const m=location.hash.match(/^#read-(\d+)$/);
+ if(!m){document.body.classList.remove('reading');document.title='Pulse – Live Trending Tech, Space, Dev & Crypto News';return}
+ document.body.classList.add('reading');scrollTo(0,0);
+ $('reader').innerHTML='<div class="skel">Loading article…</div>';
+ try{
+  const a=await J('https://dev.to/api/articles/'+m[1]);
+  document.title=a.title+' – Pulse';
+  $('reader').innerHTML=`<button class="back" onclick="location.hash='#dev'">← Back to all stories</button>
+  <h1>${esc(a.title)}</h1><div class="meta">By ${esc(a.user.name)} · ${esc(a.readable_publish_date)} · ${a.reading_time_minutes} min read</div>
+  ${a.cover_image?`<img class="cv" alt="" src="${esc(a.cover_image)}">`:''}
+  <div class="ad" id="ad-art1"><!-- Monetag in-article --> Ad space</div>
+  <div class="body">${clean(a.body_html)}</div>
+  <div class="ad" id="ad-art2"><!-- Monetag in-article --> Ad space</div>
+  <p class="meta">Originally published on DEV by ${esc(a.user.name)}.</p><a class="cta" target="_blank" rel="noopener" href="${esc(a.url)}">View original &amp; author profile</a>`;
+ }catch(e){$('reader').innerHTML='<button class="back" onclick="location.hash=\'#dev\'">← Back</button><div class="skel">Article load nahi hua.</div>'}
+}
+addEventListener('hashchange',route);
+function all(){space();dev();hn();gh();wiki();coins();$('upd').textContent='Live · '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
+all();route();setInterval(()=>{if(!document.body.classList.contains('reading'))all()},5*60*1000);
+</script>
+</body>
+</html>
